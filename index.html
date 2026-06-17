@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="Videojuego HTML5 PWA con WebSocket, ranking en tiempo real, funcionamiento offline y control por giroscopio.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Giro UCP">
+
+    <title>Recolector Giroscópico UCP</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <div>
+                <p class="tag">PWA + WebSocket + Giroscopio</p>
+                <h1>Recolector Giroscópico UCP</h1>
+                <p class="descripcion">
+                    Incliná el celular para mover la canasta y recolectar energías. También podés probarlo desde PC con teclado, mouse o emulador de giroscopio.
+                </p>
+            </div>
+
+            <aside class="estado-card">
+                <p>Conexión WebSocket</p>
+                <strong id="estadoWebSocket">Desconectado</strong>
+                <p>Estado de la app</p>
+                <strong id="estadoOnline">Online</strong>
+                <button id="btnInstalar" class="boton-secundario oculto">Instalar PWA</button>
+            </aside>
+        </header>
+
+        <section class="configuracion">
+            <label>
+                Nombre del jugador
+                <input id="nombreJugador" type="text" maxlength="18" placeholder="Ej: Jose" value="JugadorUCP">
+            </label>
+
+            <label>
+                Control principal
+                <select id="modoControl">
+                    <option value="gyro">Giroscopio real del celular</option>
+                    <option value="emulador">Emulador de giroscopio</option>
+                    <option value="teclado">Teclado</option>
+                    <option value="mouse">Mouse / táctil</option>
+                </select>
+            </label>
+
+            <button id="btnPermisoGiro" class="boton-principal">Activar giroscopio</button>
+            <button id="btnIniciar" class="boton-principal">Iniciar partida</button>
+            <button id="btnReiniciarEventos" class="boton-secundario">Reiniciar eventos</button>
+        </section>
+
+        <section class="paneles-superiores">
+            <article class="dato">
+                <span>Puntaje</span>
+                <strong id="puntaje">0</strong>
+            </article>
+            <article class="dato">
+                <span>Tiempo</span>
+                <strong><span id="tiempo">40</span>s</strong>
+            </article>
+            <article class="dato">
+                <span>Objetos perdidos</span>
+                <strong id="perdidos">0</strong>
+            </article>
+            <article class="dato">
+                <span>Inclinación X</span>
+                <strong><span id="valorGamma">0</span>°</strong>
+            </article>
+        </section>
+
+        <section class="zona-layout">
+            <section id="zonaJuego" class="zona-juego" aria-label="Zona de juego">
+                <div class="mensaje-inicial" id="mensajeJuego">
+                    <h2>Elegí un modo de control e iniciá la partida</h2>
+                    <p>Con giroscopio, incliná el celular hacia la izquierda o derecha para mover la canasta.</p>
+                </div>
+                <div id="jugador" class="jugador" aria-label="Canasta del jugador"></div>
+            </section>
+
+            <aside class="ranking">
+                <h2>Ranking en tiempo real</h2>
+                <p class="texto-chico">Datos recibidos desde el servidor WebSocket.</p>
+                <ol id="listaRanking">
+                    <li>Esperando datos...</li>
+                </ol>
+            </aside>
+        </section>
+
+        <section class="emulador" id="panelEmulador">
+            <h2>Emulador de giroscopio desde navegador</h2>
+            <p>
+                Mové el control para simular la inclinación del celular. También se puede probar desde DevTools &gt; Sensors &gt; Orientation.
+            </p>
+            <label>
+                Inclinación izquierda / derecha - gamma
+                <input id="sliderGamma" type="range" min="-45" max="45" value="0">
+            </label>
+            <button id="btnCentrarEmulador" class="boton-secundario">Centrar emulador</button>
+        </section>
+
+        <section class="estadisticas">
+            <h2>Eventos acumulados en LocalStorage</h2>
+            <p class="texto-chico">
+                Estos eventos se guardan localmente y también se envían por WebSocket en formato JSON.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaEventos"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #020617;
+    --panel: rgba(15, 23, 42, 0.88);
+    --panel-claro: rgba(30, 41, 59, 0.92);
+    --borde: rgba(148, 163, 184, 0.28);
+    --texto: #f8fafc;
+    --suave: #cbd5e1;
+    --acento: #38bdf8;
+    --acento-2: #facc15;
+    --peligro: #fb7185;
+    --exito: #34d399;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(250, 204, 21, 0.13), transparent 30%),
+        linear-gradient(145deg, #020617, #0f172a 55%, #111827);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+.app-shell {
+    width: min(1180px, 94vw);
+    margin: 0 auto;
+    padding: 28px 0 46px;
+}
+
+.hero,
+.configuracion,
+.paneles-superiores,
+.zona-layout,
+.estadisticas,
+.emulador {
+    margin-bottom: 18px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.tag {
+    color: var(--acento-2);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: bold;
+    font-size: 12px;
+    margin: 0 0 6px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(34px, 6vw, 64px);
+    line-height: 0.95;
+}
+
+h2 {
+    margin: 0 0 10px;
+}
+
+.descripcion {
+    max-width: 750px;
+    color: var(--suave);
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.estado-card,
+.configuracion,
+.dato,
+.ranking,
+.estadisticas,
+.emulador {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    border-radius: 20px;
+}
+
+.estado-card {
+    padding: 18px;
+}
+
+.estado-card p {
+    color: var(--suave);
+    margin: 6px 0 4px;
+    font-size: 13px;
+}
+
+.estado-card strong {
+    display: block;
+    color: var(--acento);
+    margin-bottom: 12px;
+}
+
+.configuracion {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr auto auto auto;
+    gap: 12px;
+    align-items: end;
+    padding: 16px;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    color: var(--suave);
+    font-size: 14px;
+    text-align: left;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    color: var(--texto);
+    background: #0f172a;
+    outline: none;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+button {
+    border: 0;
+    border-radius: 13px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 800;
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.boton-principal {
+    background: var(--acento-2);
+    color: #111827;
+}
+
+.boton-secundario {
+    background: #1e293b;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+}
+
+.oculto {
+    display: none !important;
+}
+
+.paneles-superiores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.dato {
+    padding: 14px;
+    text-align: center;
+}
+
+.dato span {
+    color: var(--suave);
+    font-size: 14px;
+}
+
+.dato strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 4px;
+}
+
+.zona-layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 18px;
+}
+
+.zona-juego {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    background:
+        linear-gradient(rgba(2, 6, 23, 0.45) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(2, 6, 23, 0.45) 2px, transparent 2px),
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.22), transparent 28%),
+        linear-gradient(#082f49, #020617);
+    background-size: 42px 42px, 42px 42px, auto, auto;
+    touch-action: none;
+}
+
+.mensaje-inicial {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 28px;
+    color: var(--suave);
+    pointer-events: none;
+}
+
+.mensaje-inicial h2 {
+    color: var(--texto);
+}
+
+.jugador {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    width: 104px;
+    height: 42px;
+    transform: translateX(-50%);
+    border-radius: 12px 12px 28px 28px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 32%),
+        linear-gradient(135deg, #facc15, #f97316);
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.24);
+}
+
+.jugador::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: -15px;
+    height: 24px;
+    border: 4px solid rgba(255, 255, 255, 0.55);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+}
+
+.energia {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 25%, white, #7dd3fc 28%, #0284c7 70%);
+    box-shadow: 0 0 24px rgba(125, 211, 252, 0.75);
+}
+
+.energia.peligro {
+    background:
+        radial-gradient(circle at 30% 25%, white, #fda4af 28%, #be123c 70%);
+    box-shadow: 0 0 24px rgba(251, 113, 133, 0.75);
+}
+
+.ranking {
+    padding: 18px;
+    min-height: 520px;
+}
+
+.ranking ol {
+    margin: 16px 0 0;
+    padding-left: 26px;
+}
+
+.ranking li {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.texto-chico {
+    color: var(--suave);
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.estadisticas,
+.emulador {
+    padding: 18px;
+}
+
+.estadisticas table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+th {
+    background: #38bdf8;
+    color: #082f49;
+    text-align: left;
+}
+
+@media (max-width: 980px) {
+    .hero,
+    .zona-layout,
+    .configuracion {
+        grid-template-columns: 1fr;
+    }
+
+    .paneles-superiores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .zona-juego,
+    .ranking {
+        min-height: unset;
+        height: 460px;
+    }
+}
+
+@media (max-width: 560px) {
+    .app-shell {
+        width: min(96vw, 100%);
+        padding-top: 14px;
+    }
+
+    .paneles-superiores {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dato strong {
+        font-size: 23px;
+    }
+
+    .zona-juego {
+        height: 430px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

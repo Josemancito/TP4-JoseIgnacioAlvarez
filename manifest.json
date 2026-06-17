@@ -1,0 +1,111 @@
+{
+    "name": "Recolector Giroscópico UCP",
+    "short_name": "Giro UCP",
+    "description": "Videojuego HTML5 PWA con eventos, WebSocket, ranking en tiempo real, modo offline y control mediante giroscopio.",
+    "id": "./index.html",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+    "orientation": "portrait-primary",
+    "background_color": "#020617",
+    "theme_color": "#0f172a",
+    "lang": "es-AR",
+    "dir": "ltr",
+    "categories": ["games", "education", "entertainment"],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/icon-72.png",
+            "sizes": "72x72",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-96.png",
+            "sizes": "96x96",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-128.png",
+            "sizes": "128x128",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-144.png",
+            "sizes": "144x144",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-152.png",
+            "sizes": "152x152",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/icon-384.png",
+            "sizes": "384x384",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "screenshots/screenshot-mobile.png",
+            "sizes": "540x720",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Vista móvil del juego con control por giroscopio"
+        },
+        {
+            "src": "screenshots/screenshot-desktop.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Vista de escritorio con ranking y eventos"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Jugar ahora",
+            "short_name": "Jugar",
+            "description": "Abrir el juego directamente",
+            "url": "./index.html",
+            "icons": [
+                {
+                    "src": "icons/icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Ver estadísticas",
+            "short_name": "Eventos",
+            "description": "Abrir la app para visualizar eventos acumulados",
+            "url": "./index.html#eventos",
+            "icons": [
+                {
+                    "src": "icons/icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        }
+    ]
+}
